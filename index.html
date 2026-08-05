@@ -1,0 +1,1184 @@
+
+<!-- saved from url=(0062)file:///C:/Users/kaiop/Downloads/livro_caixa_standalone_4.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./livro_caixa_standalone_4_files/css2" rel="stylesheet">
+
+<style>
+  :root{
+    --paper:#EFEAE0;
+    --paper-card:#F8F5EC;
+    --rule:#DCD3BE;
+    --ink:#1F3A3D;
+    --ink-soft:#5B6E6B;
+    --ink-faint:#8B9793;
+    --teal:#3D6B66;
+    --teal-deep:#26473F;
+    --teal-tint:#DCE7E3;
+    --sage:#6B8F71;
+    --clay:#B5502E;
+    --clay-tint:#F3E0D4;
+    --gold:#C2A66B;
+    --shadow: 0 1px 2px rgba(31,58,61,0.06), 0 8px 24px -12px rgba(31,58,61,0.18);
+  }
+
+  *{box-sizing:border-box;}
+
+  #lc-root{
+    font-family:'Inter',sans-serif;
+    background:
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0px, transparent 33px,
+        var(--rule) 33px, var(--rule) 34px
+      ),
+      var(--paper);
+    color:var(--ink);
+    padding:28px 22px 60px;
+    min-height:100%;
+    position:relative;
+  }
+  #lc-root::before{
+    content:"";
+    position:absolute;
+    top:0; bottom:0; left:64px;
+    width:1px;
+    background:rgba(181,80,46,0.35);
+    pointer-events:none;
+  }
+
+  .lc-wrap{max-width:1040px;margin:0 auto;position:relative;}
+
+  /* Header */
+  .lc-header{
+    display:flex;align-items:flex-end;justify-content:space-between;
+    flex-wrap:wrap; gap:16px;
+    margin-bottom:26px;
+  }
+  .lc-title-block .lc-eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--clay); font-weight:600; margin-bottom:4px;
+  }
+  .lc-title-block h1{
+    font-family:'Fraunces',serif; font-weight:600; font-size:32px;
+    margin:0; color:var(--teal-deep); letter-spacing:-.01em;
+  }
+  .lc-month-nav{
+    display:flex; align-items:center; gap:2px;
+    background:var(--paper-card); border:1px solid var(--rule);
+    border-radius:8px; padding:5px; box-shadow:var(--shadow);
+  }
+  .lc-month-nav button{
+    width:32px;height:32px;border:none;background:transparent;
+    color:var(--teal-deep); font-size:16px; cursor:pointer; border-radius:6px;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .15s;
+  }
+  .lc-month-nav button:hover{background:var(--teal-tint);}
+  .lc-month-nav button:focus-visible{outline:2px solid var(--teal);outline-offset:1px;}
+  .lc-month-label{
+    font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:13.5px;
+    color:var(--ink); min-width:118px; text-align:center; text-transform:uppercase; letter-spacing:.04em;
+  }
+
+  /* Toolbar */
+  .lc-toolbar{
+    display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;
+  }
+  .lc-tool-btn{
+    font-family:'Inter',sans-serif; font-size:11.5px; font-weight:600; color:var(--teal-deep);
+    background:var(--paper-card); border:1px solid var(--rule); border-radius:6px;
+    padding:6px 11px; cursor:pointer; transition:background .15s; display:inline-flex; align-items:center;
+  }
+  .lc-tool-btn:hover{background:var(--teal-tint);}
+
+  /* Cards row */
+  .lc-cards{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:12px;
+    margin-bottom:20px;
+  }
+  .lc-card{
+    background:var(--paper-card); border:1px solid var(--rule); border-radius:10px;
+    padding:14px 16px; box-shadow:var(--shadow);
+  }
+  .lc-card-label{
+    font-size:11px; text-transform:uppercase; letter-spacing:.08em;
+    color:var(--ink-soft); font-weight:600; margin-bottom:6px;
+  }
+  .lc-card-value{
+    font-family:'IBM Plex Mono',monospace; font-size:21px; font-weight:600; color:var(--ink);
+  }
+  .lc-card-value.neg{color:var(--clay);}
+  .lc-card.income{border-top:3px solid var(--teal);}
+  .lc-card.expense{border-top:3px solid var(--gold);}
+  .lc-card.balance{border-top:3px solid var(--sage);}
+  .lc-card.rate{border-top:3px solid var(--clay);}
+
+  /* Gauge */
+  .lc-gauge-panel{
+    background:var(--paper-card); border:1px solid var(--rule); border-radius:10px;
+    padding:16px 18px 14px; margin-bottom:22px; box-shadow:var(--shadow);
+  }
+  .lc-panel-title{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--ink-soft); font-weight:600; margin-bottom:10px;
+  }
+  .lc-gauge-track{
+    position:relative; height:22px; border-radius:5px; background:var(--teal-tint);
+    overflow:visible; border:1px solid var(--rule);
+  }
+  .lc-gauge-fill{
+    height:100%; border-radius:4px 0 0 4px; background:var(--sage);
+    transition:width .3s ease;
+  }
+  .lc-gauge-fill.over{background:var(--clay);}
+  .lc-gauge-marker{
+    position:absolute; top:-4px; bottom:-4px; width:2px; background:var(--ink);
+  }
+  .lc-gauge-marker::after{
+    content:attr(data-label);
+    position:absolute; top:-18px; left:50%; transform:translateX(-50%);
+    font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink-soft);
+    white-space:nowrap;
+  }
+  .lc-gauge-legend{
+    display:flex; justify-content:space-between; margin-top:8px;
+    font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-soft);
+  }
+
+  /* Two column layout */
+  .lc-columns{display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start;}
+  .lc-panel{
+    background:var(--paper-card); border:1px solid var(--rule); border-radius:10px;
+    padding:18px; box-shadow:var(--shadow);
+  }
+  .lc-panel h2{
+    font-family:'Fraunces',serif; font-size:16.5px; font-weight:600; margin:0 0 14px;
+    color:var(--teal-deep);
+  }
+
+  /* Form */
+  .lc-form{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .lc-form .full{grid-column:1/-1;}
+  .lc-field label{
+    display:block; font-size:10.5px; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--ink-soft); font-weight:600; margin-bottom:4px;
+  }
+  .lc-field input, .lc-field select{
+    width:100%; padding:8px 9px; border:1px solid var(--rule); border-radius:6px;
+    background:#fff; font-family:'Inter',sans-serif; font-size:13.5px; color:var(--ink);
+  }
+  .lc-field input:focus-visible, .lc-field select:focus-visible{
+    outline:2px solid var(--teal); outline-offset:1px;
+  }
+  .lc-submit{
+    grid-column:1/-1; margin-top:2px;
+    background:var(--teal-deep); color:#fff; border:none; border-radius:6px;
+    padding:10px 14px; font-family:'Inter',sans-serif; font-weight:600; font-size:13.5px;
+    cursor:pointer; transition:background .15s;
+  }
+  .lc-submit:hover{background:var(--teal);}
+  .lc-submit:focus-visible{outline:2px solid var(--clay); outline-offset:2px;}
+
+  .lc-checkbox-row{
+    display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--ink-soft); font-weight:600;
+    cursor:pointer; user-select:none;
+  }
+  .lc-checkbox-row input{width:auto;}
+  #lc-installment-fields{display:none;}
+  .lc-installment-preview{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--teal-deep);
+    background:var(--teal-tint); border-radius:5px; padding:7px 9px; margin-top:6px; line-height:1.4;
+  }
+
+  /* Tabs */
+  .lc-tabs{display:flex; gap:14px; margin-bottom:14px; border-bottom:1px solid var(--rule);}
+  .lc-tab-btn{
+    font-family:'Inter',sans-serif; font-size:12.5px; font-weight:600; color:var(--ink-soft);
+    background:transparent; border:none; padding:0 2px 9px; cursor:pointer;
+    border-bottom:2px solid transparent; margin-bottom:-1px; transition:color .15s;
+  }
+  .lc-tab-btn:hover{color:var(--teal-deep);}
+  .lc-tab-btn.active{color:var(--teal-deep); border-bottom-color:var(--clay);}
+
+  .lc-card-settings{
+    background:var(--teal-tint); border-radius:6px; padding:9px 11px; margin-bottom:12px;
+  }
+  .lc-card-settings label{
+    display:block; font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; font-weight:600;
+    color:var(--teal-deep); margin-bottom:5px;
+  }
+  .lc-card-settings input{
+    width:76px; border:1px solid var(--rule); border-radius:5px; padding:4px 7px;
+    font-family:'IBM Plex Mono',monospace; font-size:12px; margin-bottom:5px; background:#fff;
+  }
+  .lc-card-settings-note{display:block; font-size:10.5px; color:var(--ink-soft); line-height:1.4;}
+  .lc-card-total{
+    font-family:'IBM Plex Mono',monospace; font-size:14px; color:var(--ink); margin-bottom:10px;
+    padding-bottom:10px; border-bottom:1px dashed var(--rule);
+  }
+
+  /* Transactions list */
+  .lc-tx-list{margin-top:0; border-top:none;}
+  .lc-tx-row{
+    display:grid; grid-template-columns:60px 1fr auto 26px; gap:10px; align-items:center;
+    padding:9px 0; border-bottom:1px dashed var(--rule);
+  }
+  .lc-tx-date{
+    font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--ink-soft);
+  }
+  .lc-tx-desc{font-size:13px; color:var(--ink); line-height:1.3;}
+  .lc-tx-cat{
+    display:inline-block; font-size:10px; color:var(--teal-deep); background:var(--teal-tint);
+    padding:1px 6px; border-radius:10px; margin-top:3px; font-weight:600;
+  }
+  .lc-tx-installment{
+    display:inline-block; font-size:10px; color:#6B4E1A; background:#F1E3C4;
+    padding:1px 6px; border-radius:10px; margin-top:3px; margin-left:5px; font-weight:600;
+  }
+  .lc-tx-amount{
+    font-family:'IBM Plex Mono',monospace; font-size:13.5px; font-weight:600; color:var(--ink);
+    white-space:nowrap;
+  }
+  .lc-tx-del{
+    border:none; background:transparent; color:var(--ink-faint); cursor:pointer;
+    font-size:16px; line-height:1; padding:4px; border-radius:4px;
+  }
+  .lc-tx-del:hover{color:var(--clay); background:var(--clay-tint);}
+  .lc-income-total{
+    margin-top:10px; padding-top:10px; border-top:1px dashed var(--rule);
+    font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--ink); text-align:right;
+  }
+  .lc-empty{color:var(--ink-faint); font-size:12.5px; font-style:italic; padding:14px 0;}
+
+  /* Budget rows */
+  .lc-budget-row{margin-bottom:12px;}
+  .lc-budget-head{
+    display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px; gap:8px;
+  }
+  .lc-budget-name{font-size:12.5px; font-weight:600; color:var(--ink);}
+  .lc-budget-numbers{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-soft); white-space:nowrap;
+  }
+  .lc-budget-input{
+    width:64px; border:1px solid var(--rule); border-radius:4px; padding:1px 4px;
+    font-family:'IBM Plex Mono',monospace; font-size:11px; text-align:right;
+    background:#FFFDF3;
+  }
+  .lc-budget-bar{
+    height:8px; border-radius:4px; background:var(--teal-tint); overflow:hidden;
+  }
+  .lc-budget-bar-fill{height:100%; background:var(--sage); transition:width .25s;}
+  .lc-budget-bar-fill.warn{background:var(--gold);}
+  .lc-budget-bar-fill.over{background:var(--clay);}
+
+  /* Composition bar */
+  .lc-comp-bar{
+    display:flex; height:16px; border-radius:5px; overflow:hidden; border:1px solid var(--rule);
+    margin-bottom:12px;
+  }
+  .lc-comp-seg{height:100%;}
+  .lc-comp-legend{display:flex; flex-wrap:wrap; gap:7px 14px;}
+  .lc-comp-item{display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--ink-soft);}
+  .lc-comp-swatch{width:9px;height:9px;border-radius:2px; flex-shrink:0;}
+  .lc-comp-item b{color:var(--ink); font-family:'IBM Plex Mono',monospace; font-weight:600;}
+
+  .lc-footnote{
+    margin-top:22px; font-size:11.5px; color:var(--ink-faint); text-align:center;
+    font-style:italic;
+  }
+
+  .lc-loading{
+    display:flex; align-items:center; justify-content:center; min-height:300px;
+    color:var(--ink-soft); font-family:'IBM Plex Mono',monospace; font-size:13px;
+  }
+
+  @media (max-width:760px){
+    .lc-columns{grid-template-columns:1fr;}
+    .lc-cards{grid-template-columns:1fr 1fr;}
+    .lc-form{grid-template-columns:1fr;}
+    #lc-root::before{left:20px;}
+  }
+</style>
+
+</head><body><div id="lc-root">
+  <div class="lc-wrap">
+    <div id="lc-loading" class="lc-loading" style="display: none;">Abrindo o livro-caixa…</div>
+    <div id="lc-app" style="display: block;">
+      <div class="lc-header">
+        <div class="lc-title-block">
+          <div class="lc-eyebrow">Controle Pessoal</div>
+          <h1>Livro-Caixa</h1>
+        </div>
+        <div class="lc-month-nav">
+          <button id="lc-prev" aria-label="Mês anterior">‹</button>
+          <span class="lc-month-label">AGO 2026</span>
+          <button id="lc-next" aria-label="Próximo mês">›</button>
+        </div>
+      </div>
+
+      <div class="lc-toolbar">
+        <button id="lc-export-backup" class="lc-tool-btn">⬇ Baixar backup</button>
+        <label class="lc-tool-btn" for="lc-import-file">⬆ Importar backup</label>
+        <input type="file" id="lc-import-file" accept="application/json" style="display:none;">
+        <button id="lc-export-csv" class="lc-tool-btn">⤓ Exportar CSV (Excel)</button>
+      </div>
+
+      <div class="lc-cards">
+        <div class="lc-card income">
+          <div class="lc-card-label">Receita</div>
+          <div class="lc-card-value">R$&nbsp;4.710,00</div>
+        </div>
+        <div class="lc-card expense">
+          <div class="lc-card-label">Gasto total</div>
+          <div class="lc-card-value">R$&nbsp;4.710,00</div>
+        </div>
+        <div class="lc-card balance">
+          <div class="lc-card-label">Saldo</div>
+          <div class="lc-card-value ">R$&nbsp;0,00</div>
+        </div>
+        <div class="lc-card rate">
+          <div class="lc-card-label">Taxa de poupança</div>
+          <div class="lc-card-value ">0.0%</div>
+        </div>
+      </div>
+
+      <div class="lc-gauge-panel">
+        <div class="lc-panel-title">Saldo do mês — gasto em relação à receita</div>
+        <div class="lc-gauge-track">
+          <div class="lc-gauge-fill " style="width:100%;"></div>
+          
+        </div>
+        <div class="lc-gauge-legend">
+          <span>R$ 0</span>
+          <span>Receita: R$&nbsp;4.710,00</span>
+        </div>
+      </div>
+
+      <div class="lc-columns">
+        <div>
+          <div class="lc-panel" style="margin-bottom:18px;">
+            <h2>Receita do mês</h2>
+            <form class="lc-form" id="lc-income-form">
+              <div class="lc-field"><label>Data</label>
+                <input type="date" name="date" required="" value="2026-08-05">
+              </div>
+              <div class="lc-field"><label>Valor (R$)</label>
+                <input type="number" name="value" step="0.01" min="0.01" required="" placeholder="0,00">
+              </div>
+              <div class="lc-field full"><label>Descrição</label>
+                <input type="text" name="description" placeholder="Ex: salário, freela, reembolso...">
+              </div>
+              <button type="submit" class="lc-submit">Adicionar receita</button>
+            </form>
+
+            <div class="lc-tx-list" style="margin-top:12px;">
+              
+      <div class="lc-tx-row">
+        <div class="lc-tx-date">01/08</div>
+        <div class="lc-tx-desc">Receita</div>
+        <div class="lc-tx-amount">R$&nbsp;4.710,00</div>
+        <button class="lc-tx-del" data-id="81698f72-7568-4451-ba78-c9d387480762" data-kind="income" aria-label="Excluir receita">×</button>
+      </div>
+    
+            </div>
+            <div class="lc-income-total">Total do mês: <b>R$&nbsp;4.710,00</b></div>
+          </div>
+
+          <div class="lc-panel">
+            <h2>Novo lançamento</h2>
+            <form class="lc-form" id="lc-form">
+              <div class="lc-field"><label id="lc-date-label">Data</label>
+                <input type="date" name="date" required="" value="2026-08-05">
+              </div>
+              <div class="lc-field"><label id="lc-value-label">Valor (R$)</label>
+                <input type="number" name="value" id="lc-value-input" step="0.01" min="0.01" required="" placeholder="0,00">
+              </div>
+              <div class="lc-field full"><label>Categoria</label>
+                <select name="category" required="">
+                  <option value="Moradia">Moradia</option><option value="Contas (Água/Luz/Internet)">Contas (Água/Luz/Internet)</option><option value="Alimentação">Alimentação</option><option value="Transporte">Transporte</option><option value="Saúde">Saúde</option><option value="Educação">Educação</option><option value="Lazer">Lazer</option><option value="Assinaturas">Assinaturas</option><option value="Cuidados Pessoais">Cuidados Pessoais</option><option value="Vestuário">Vestuário</option><option value="Pets">Pets</option><option value="Outros">Outros</option>
+                </select>
+              </div>
+              <div class="lc-field full"><label>Descrição</label>
+                <input type="text" name="description" placeholder="Ex: mercado, farmácia, streaming...">
+              </div>
+              <div class="lc-field"><label>Forma de pagamento</label>
+                <select name="payment"><option value="Dinheiro">Dinheiro</option><option value="Débito">Débito</option><option value="Crédito">Crédito</option><option value="Pix">Pix</option><option value="Boleto">Boleto</option></select>
+              </div>
+              <div class="lc-field"><label>Tipo</label>
+                <select name="type" id="lc-type-select"><option value="Fixo">Fixo</option><option value="Variável">Variável</option></select>
+              </div>
+              <div class="lc-field full">
+                <label class="lc-checkbox-row">
+                  <input type="checkbox" name="installment_toggle" id="lc-installment-toggle">
+                  Compra parcelada?
+                </label>
+              </div>
+              <div class="lc-field full" id="lc-installment-fields">
+                <label>Número de parcelas</label>
+                <input type="number" name="installments" id="lc-installments-input" min="2" step="1" value="2">
+                <div class="lc-installment-preview" id="lc-installment-preview"></div>
+              </div>
+              <button type="submit" class="lc-submit">Lançar gasto</button>
+            </form>
+          </div>
+
+          <div class="lc-panel" style="margin-top:18px;">
+            <div class="lc-tabs">
+              <button type="button" class="lc-tab-btn active" data-tab="lancamentos">Lançamentos</button>
+              <button type="button" class="lc-tab-btn " data-tab="cartao">Cartão de Crédito</button>
+            </div>
+
+            
+              <div class="lc-tx-list">
+                
+      <div class="lc-tx-row">
+        <div class="lc-tx-date">05/08</div>
+        <div>
+          <div class="lc-tx-desc">carão de credito</div>
+          <span class="lc-tx-cat">Outros</span>
+        </div>
+        <div class="lc-tx-amount">R$&nbsp;4.510,00</div>
+        <button class="lc-tx-del" data-id="0be346b8-223d-4919-a462-f406ebfe7549" aria-label="Excluir lançamento">×</button>
+      </div>
+    
+      <div class="lc-tx-row">
+        <div class="lc-tx-date">05/08</div>
+        <div>
+          <div class="lc-tx-desc">contador</div>
+          <span class="lc-tx-cat">Contas (Água/Luz/Internet)</span>
+        </div>
+        <div class="lc-tx-amount">R$&nbsp;200,00</div>
+        <button class="lc-tx-del" data-id="056a7901-1358-4da0-897d-a5c2f5e81b4d" aria-label="Excluir lançamento">×</button>
+      </div>
+    
+              </div>
+            
+          </div>
+        </div>
+
+        <div>
+          <div class="lc-panel" style="margin-bottom:18px;">
+            <h2>Orçamento por categoria</h2>
+            
+                <div class="lc-budget-row">
+                  <div class="lc-budget-head">
+                    <span class="lc-budget-name">Moradia</span>
+                    <span class="lc-budget-numbers">
+                      0 / R$ <input class="lc-budget-input" data-cat="Moradia" type="number" min="0" step="10" value="" placeholder="0">
+                    </span>
+                  </div>
+                  <div class="lc-budget-bar"><div class="lc-budget-bar-fill " style="width:0%;"></div></div>
+                </div>
+              
+                <div class="lc-budget-row">
+                  <div class="lc-budget-head">
+                    <span class="lc-budget-name">Contas (Água/Luz/Internet)</span>
+                    <span class="lc-budget-numbers">
+                      200 / R$ <input class="lc-budget-input" data-cat="Contas (Água/Luz/Internet)" type="number" min="0" step="10" value="" placeholder="0">
+                    </span>
+                  </div>
+                  <div class="lc-budget-bar"><div class="lc-budget-bar-fill " style="width:100%;"></div></div>
+                </div>
+              
+                <div class="lc-budget-row">
+                  <div class="lc-budget-head">
+                    <span class="lc-budget-name">Alimentação</span>
+                    <span class="lc-budget-numbers">
+                      0 / R$ <input class="lc-budget-input" data-cat="Alimentação" type="number" min="0" step="10" value="" placeholder="0">
+                    </span>
+                  </div>
+                  <div class="lc-budget-bar"><div class="lc-budget-bar-fill " style="width:0%;"></div></div>
+                </div>
+              
+                <div class="lc-budget-row">
+                  <div class="lc-budget-head">
+                    <span class="lc-budget-name">Transporte</span>
+                    <span class="lc-budget-numbers">
+                      0 / R$ <input class="lc-budget-input" data-cat="Transporte" type="number" min="0" step="10" value="" placeholder="0">
+                    </span>
+                  </div>
+                  <div class="lc-budget-bar"><div class="lc-budget-bar-fill " style="width:0%;"></div></div>
+                </div>
+              
+                <div class="lc-budget-row">
+                  <div class="lc-budget-head">
+                    <span class="lc-budget-name">Saúde</span>
+                    <span class="lc-budget-numbers">
+                      0 / R$ <input class="lc-budget-input" data-cat="Saúde" type="number" min="0" step="10" value="" placeholder="0">
+                    </span>
+                  </div>
+                  <div class="lc-budget-bar"><div class="lc-budget-bar-fill " style="width:0%;"></div></div>
+                </div>
+              
+                <div class="lc-budget-row">
+                  <div class="lc-budget-head">
+                    <span class="lc-budget-name">Educação</span>
+                    <span class="lc-budget-numbers">
+                      0 / R$ <input class="lc-budget-input" data-cat="Educação" type="number" min="0" step="10" value="" placeholder="0">
+                    </span>
+                  </div>
+                  <div class="lc-budget-bar"><div class="lc-budget-bar-fill " style="width:0%;"></div></div>
+                </div>
+              
+                <div class="lc-budget-row">
+                  <div class="lc-budget-head">
+                    <span class="lc-budget-name">Lazer</span>
+                    <span class="lc-budget-numbers">
+                      0 / R$ <input class="lc-budget-input" data-cat="Lazer" type="number" min="0" step="10" value="" placeholder="0">
+                    </span>
+                  </div>
+                  <div class="lc-budget-bar"><div class="lc-budget-bar-fill " style="width:0%;"></div></div>
+                </div>
+              
+                <div class="lc-budget-row">
+                  <div class="lc-budget-head">
+                    <span class="lc-budget-name">Assinaturas</span>
+                    <span class="lc-budget-numbers">
+                      0 / R$ <input class="lc-budget-input" data-cat="Assinaturas" type="number" min="0" step="10" value="" placeholder="0">
+                    </span>
+                  </div>
+                  <div class="lc-budget-bar"><div class="lc-budget-bar-fill " style="width:0%;"></div></div>
+                </div>
+              
+                <div class="lc-budget-row">
+                  <div class="lc-budget-head">
+                    <span class="lc-budget-name">Cuidados Pessoais</span>
+                    <span class="lc-budget-numbers">
+                      0 / R$ <input class="lc-budget-input" data-cat="Cuidados Pessoais" type="number" min="0" step="10" value="" placeholder="0">
+                    </span>
+                  </div>
+                  <div class="lc-budget-bar"><div class="lc-budget-bar-fill " style="width:0%;"></div></div>
+                </div>
+              
+                <div class="lc-budget-row">
+                  <div class="lc-budget-head">
+                    <span class="lc-budget-name">Vestuário</span>
+                    <span class="lc-budget-numbers">
+                      0 / R$ <input class="lc-budget-input" data-cat="Vestuário" type="number" min="0" step="10" value="" placeholder="0">
+                    </span>
+                  </div>
+                  <div class="lc-budget-bar"><div class="lc-budget-bar-fill " style="width:0%;"></div></div>
+                </div>
+              
+                <div class="lc-budget-row">
+                  <div class="lc-budget-head">
+                    <span class="lc-budget-name">Pets</span>
+                    <span class="lc-budget-numbers">
+                      0 / R$ <input class="lc-budget-input" data-cat="Pets" type="number" min="0" step="10" value="" placeholder="0">
+                    </span>
+                  </div>
+                  <div class="lc-budget-bar"><div class="lc-budget-bar-fill " style="width:0%;"></div></div>
+                </div>
+              
+                <div class="lc-budget-row">
+                  <div class="lc-budget-head">
+                    <span class="lc-budget-name">Outros</span>
+                    <span class="lc-budget-numbers">
+                      4.510 / R$ <input class="lc-budget-input" data-cat="Outros" type="number" min="0" step="10" value="" placeholder="0">
+                    </span>
+                  </div>
+                  <div class="lc-budget-bar"><div class="lc-budget-bar-fill " style="width:100%;"></div></div>
+                </div>
+              
+          </div>
+
+          <div class="lc-panel">
+            <h2>Composição do gasto</h2>
+            
+              <div class="lc-comp-bar">
+                <div class="lc-comp-seg" style="width:4.246284501061571%; background:#3D6B66;" title="Contas (Água/Luz/Internet)"></div><div class="lc-comp-seg" style="width:95.75371549893843%; background:#6E6259;" title="Outros"></div>
+              </div>
+              <div class="lc-comp-legend">
+                
+                  <div class="lc-comp-item">
+                    <span class="lc-comp-swatch" style="background:#6E6259;"></span>
+                    Outros <b>4.510</b>
+                  </div>
+                
+                  <div class="lc-comp-item">
+                    <span class="lc-comp-swatch" style="background:#3D6B66;"></span>
+                    Contas (Água/Luz/Internet) <b>200</b>
+                  </div>
+                
+              </div>
+            
+          </div>
+        </div>
+      </div>
+
+      <div class="lc-footnote">Os dados ficam salvos neste navegador, neste computador. Abra sempre este mesmo arquivo, pelo mesmo navegador, e faça backup de vez em quando.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const CATEGORIES = [
+    "Moradia","Contas (Água/Luz/Internet)","Alimentação","Transporte","Saúde",
+    "Educação","Lazer","Assinaturas","Cuidados Pessoais","Vestuário","Pets","Outros"
+  ];
+  const CAT_COLORS = {
+    "Moradia":"#2F5753", "Contas (Água/Luz/Internet)":"#3D6B66", "Alimentação":"#4F8079",
+    "Transporte":"#6B9690", "Saúde":"#8FAFA0", "Educação":"#A9AD82", "Lazer":"#C2A66B",
+    "Assinaturas":"#C98F55", "Cuidados Pessoais":"#C17A4E", "Vestuário":"#A85A3A",
+    "Pets":"#8C6A52", "Outros":"#6E6259"
+  };
+  const PAYMENTS = ["Dinheiro","Débito","Crédito","Pix","Boleto"];
+  const TYPES = ["Fixo","Variável"];
+  const MONTH_NAMES = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+
+  let transactions = [];
+  let incomes = [];
+  let settings = { budgets: {}, incomeByMonth: {}, cardClosingDay: 0 };
+  let today = new Date();
+  let cursor = { year: today.getFullYear(), month: today.getMonth() }; // month: 0-11
+  let activeTab = 'lancamentos'; // 'lancamentos' | 'cartao'
+
+  const root = document.getElementById('lc-app');
+  const loadingEl = document.getElementById('lc-loading');
+
+  function fmtMoney(v){
+    v = Number(v)||0;
+    return v.toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
+  }
+  function fmtMoneyShort(v){
+    v = Number(v)||0;
+    return v.toLocaleString('pt-BR', {minimumFractionDigits:0, maximumFractionDigits:0});
+  }
+  function monthKey(y,m){ return y+'-'+String(m+1).padStart(2,'0'); }
+  function uid(){ return (crypto && crypto.randomUUID) ? crypto.randomUUID() : 'tx_'+Date.now()+'_'+Math.random().toString(36).slice(2); }
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  function addMonths(dateStr, n){
+    const [y,m,d] = dateStr.split('-').map(Number);
+    const total = (m-1) + n;
+    const newYear = y + Math.floor(total/12);
+    const newMonth = ((total % 12) + 12) % 12;
+    const daysInMonth = new Date(newYear, newMonth+1, 0).getDate();
+    const newDay = Math.min(d, daysInMonth);
+    return `${newYear}-${String(newMonth+1).padStart(2,'0')}-${String(newDay).padStart(2,'0')}`;
+  }
+  function buildInstallments(baseDate, total, n, category, description, payment, type){
+    const groupId = uid();
+    const per = Math.round((total/n)*100)/100;
+    let sumOthers = 0;
+    const txs = [];
+    for(let i=0;i<n;i++){
+      const date = addMonths(baseDate, i);
+      let value;
+      if(i < n-1){ value = per; sumOthers += per; }
+      else{ value = Math.round((total - sumOthers)*100)/100; }
+      txs.push({
+        id:uid(), date, category,
+        description:(description || '(sem descrição)') + ` (parcela ${i+1}/${n})`,
+        payment, type, value, groupId, installmentIndex:i+1, installmentTotal:n
+      });
+    }
+    return txs;
+  }
+
+  const LS_TX = 'lc_transactions';
+  const LS_INCOMES = 'lc_incomes';
+  const LS_SETTINGS = 'lc_settings';
+
+  async function loadData(){
+    try{
+      const raw = localStorage.getItem(LS_TX);
+      transactions = raw ? JSON.parse(raw) : [];
+    }catch(e){ transactions = []; }
+    try{
+      const raw = localStorage.getItem(LS_INCOMES);
+      incomes = raw ? JSON.parse(raw) : [];
+    }catch(e){ incomes = []; }
+    try{
+      const raw = localStorage.getItem(LS_SETTINGS);
+      settings = raw ? JSON.parse(raw) : { budgets:{}, incomeByMonth:{} };
+    }catch(e){ settings = { budgets:{}, incomeByMonth:{} }; }
+    if(!settings.budgets) settings.budgets = {};
+    if(!settings.incomeByMonth) settings.incomeByMonth = {};
+    if(settings.cardClosingDay === undefined) settings.cardClosingDay = 0;
+
+    // migra receita única antiga (uma por mês) para o novo formato de múltiplas receitas
+    if(incomes.length === 0 && settings.incomeByMonth && Object.keys(settings.incomeByMonth).length){
+      Object.entries(settings.incomeByMonth).forEach(([mKey, val])=>{
+        const v = Number(val) || 0;
+        if(v > 0){
+          incomes.push({ id: uid(), date: mKey + '-01', description: 'Receita', value: v });
+        }
+      });
+      if(incomes.length) await saveIncomes();
+    }
+  }
+
+  async function saveIncomes(){
+    try{ localStorage.setItem(LS_INCOMES, JSON.stringify(incomes)); }
+    catch(e){ alert('Não foi possível salvar. O armazenamento deste navegador pode estar cheio ou bloqueado.'); }
+  }
+
+  async function saveTransactions(){
+    try{ localStorage.setItem(LS_TX, JSON.stringify(transactions)); }
+    catch(e){ alert('Não foi possível salvar. O armazenamento deste navegador pode estar cheio ou bloqueado.'); }
+  }
+  async function saveSettings(){
+    try{ localStorage.setItem(LS_SETTINGS, JSON.stringify(settings)); }
+    catch(e){ alert('Não foi possível salvar. O armazenamento deste navegador pode estar cheio ou bloqueado.'); }
+  }
+
+  function triggerDownload(filename, content, mime){
+    const blob = new Blob([content], {type: mime});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function exportBackup(){
+    const data = { transactions, incomes, settings, exportedAt: new Date().toISOString() };
+    triggerDownload('livro-caixa-backup-' + new Date().toISOString().slice(0,10) + '.json',
+      JSON.stringify(data, null, 2), 'application/json');
+  }
+
+  function exportCSV(){
+    const header = ['Data','Categoria','Descrição','Forma de Pagamento','Tipo','Valor'];
+    const rows = transactions.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(t=>[
+      t.date.split('-').reverse().join('/'), t.category, t.description, t.payment, t.type,
+      String((Number(t.value)||0).toFixed(2)).replace('.',',')
+    ]);
+    const csv = [header, ...rows].map(r => r.map(v => '"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');
+    triggerDownload('livro-caixa-lancamentos.csv', '\ufeff'+csv, 'text/csv;charset=utf-8;');
+  }
+
+  function importBackup(file){
+    const reader = new FileReader();
+    reader.onload = async (e) => {
+      try{
+        const data = JSON.parse(e.target.result);
+        if(!confirm('Isso vai substituir todos os dados atuais pelos dados desse backup. Continuar?')) return;
+        transactions = Array.isArray(data.transactions) ? data.transactions : [];
+        incomes = Array.isArray(data.incomes) ? data.incomes : [];
+        settings = data.settings && typeof data.settings === 'object' ? data.settings : { budgets:{}, incomeByMonth:{} };
+        if(!settings.budgets) settings.budgets = {};
+        if(!settings.incomeByMonth) settings.incomeByMonth = {};
+        if(settings.cardClosingDay === undefined) settings.cardClosingDay = 0;
+        await saveTransactions();
+        await saveIncomes();
+        await saveSettings();
+        render();
+      }catch(err){
+        alert('Não foi possível ler esse arquivo de backup. Confira se é um .json exportado por este mesmo app.');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function txForMonth(){
+    const key = monthKey(cursor.year, cursor.month);
+    return transactions.filter(t => t.date && t.date.startsWith(key));
+  }
+
+  function incomesForMonth(){
+    const key = monthKey(cursor.year, cursor.month);
+    return incomes.filter(i => i.date && i.date.startsWith(key));
+  }
+
+  function invoiceMonthKey(dateStr, closingDay){
+    if(!closingDay || closingDay <= 0) return dateStr.slice(0,7);
+    const day = Number(dateStr.split('-')[2]);
+    return day > closingDay ? addMonths(dateStr, 1).slice(0,7) : dateStr.slice(0,7);
+  }
+
+  function txForCardInvoice(){
+    const key = monthKey(cursor.year, cursor.month);
+    const closingDay = Number(settings.cardClosingDay) || 0;
+    return transactions.filter(t => t.payment === 'Crédito' && invoiceMonthKey(t.date, closingDay) === key);
+  }
+
+  function renderTxRow(t){
+    return `
+      <div class="lc-tx-row">
+        <div class="lc-tx-date">${t.date.split('-').reverse().slice(0,2).join('/')}</div>
+        <div>
+          <div class="lc-tx-desc">${escapeHtml(t.description)}</div>
+          <span class="lc-tx-cat">${escapeHtml(t.category)}</span>${t.groupId ? `<span class="lc-tx-installment">${t.installmentIndex}/${t.installmentTotal}</span>` : ''}
+        </div>
+        <div class="lc-tx-amount">${fmtMoney(t.value)}</div>
+        <button class="lc-tx-del" data-id="${t.id}" aria-label="Excluir lançamento">×</button>
+      </div>
+    `;
+  }
+
+  function renderIncomeRow(i){
+    return `
+      <div class="lc-tx-row">
+        <div class="lc-tx-date">${i.date.split('-').reverse().slice(0,2).join('/')}</div>
+        <div class="lc-tx-desc">${escapeHtml(i.description || '(sem descrição)')}</div>
+        <div class="lc-tx-amount">${fmtMoney(i.value)}</div>
+        <button class="lc-tx-del" data-id="${i.id}" data-kind="income" aria-label="Excluir receita">×</button>
+      </div>
+    `;
+  }
+
+  function totalsForMonth(){
+    const list = txForMonth();
+    const byCat = {};
+    CATEGORIES.forEach(c => byCat[c] = 0);
+    let total = 0, fixo = 0, variavel = 0;
+    list.forEach(t=>{
+      const v = Number(t.value)||0;
+      byCat[t.category] = (byCat[t.category]||0) + v;
+      total += v;
+      if(t.type === 'Fixo') fixo += v; else variavel += v;
+    });
+    const income = incomesForMonth().reduce((s,i)=> s + (Number(i.value)||0), 0);
+    const totalBudget = CATEGORIES.reduce((s,c)=> s + (Number(settings.budgets[c])||0), 0);
+    return { byCat, total, fixo, variavel, income, totalBudget };
+  }
+
+  function changeMonth(delta){
+    let m = cursor.month + delta;
+    let y = cursor.year;
+    if(m < 0){ m = 11; y--; }
+    if(m > 11){ m = 0; y++; }
+    cursor = {year:y, month:m};
+    render();
+  }
+
+  async function handleAddSubmit(e){
+    e.preventDefault();
+    const form = e.target;
+    const date = form.date.value;
+    const category = form.category.value;
+    const description = form.description.value.trim();
+    const payment = form.payment.value;
+    const type = form.type.value;
+    const value = parseFloat(form.value.value);
+    const isInstallment = form.installment_toggle && form.installment_toggle.checked;
+    if(!date || !category || !value || value <= 0){ return; }
+    if(isInstallment){
+      const n = Math.max(2, parseInt(form.installments.value, 10) || 2);
+      const newTxs = buildInstallments(date, value, n, category, description, payment, type);
+      transactions.push(...newTxs);
+    }else{
+      transactions.push({ id:uid(), date, category, description: description || '(sem descrição)', payment, type, value });
+    }
+    await saveTransactions();
+    const [y,m] = date.split('-').map(Number);
+    cursor = { year: y, month: m-1 };
+    render();
+  }
+
+  async function handleDelete(id){
+    const tx = transactions.find(t => t.id === id);
+    if(tx && tx.groupId){
+      const group = transactions.filter(t => t.groupId === tx.groupId);
+      if(group.length > 1){
+        const all = confirm(`Esta é a parcela ${tx.installmentIndex}/${tx.installmentTotal} de uma compra parcelada.\n\nOK = excluir todas as ${group.length} parcelas\nCancelar = excluir só esta parcela`);
+        transactions = all
+          ? transactions.filter(t => t.groupId !== tx.groupId)
+          : transactions.filter(t => t.id !== id);
+      }else{
+        transactions = transactions.filter(t => t.id !== id);
+      }
+    }else{
+      transactions = transactions.filter(t => t.id !== id);
+    }
+    await saveTransactions();
+    render();
+  }
+
+  async function handleAddIncome(e){
+    e.preventDefault();
+    const form = e.target;
+    const date = form.date.value;
+    const description = form.description.value.trim();
+    const value = parseFloat(form.value.value);
+    if(!date || !value || value <= 0){ return; }
+    incomes.push({ id: uid(), date, description: description || '(sem descrição)', value });
+    await saveIncomes();
+    const [y,m] = date.split('-').map(Number);
+    cursor = { year: y, month: m-1 };
+    render();
+  }
+
+  async function handleDeleteIncome(id){
+    incomes = incomes.filter(i => i.id !== id);
+    await saveIncomes();
+    render();
+  }
+
+  async function handleBudgetChange(cat, val){
+    settings.budgets[cat] = parseFloat(val)||0;
+    await saveSettings();
+    render();
+  }
+
+  function render(){
+    const t = totalsForMonth();
+    const saldo = t.income - t.total;
+    const poupanca = t.income > 0 ? (saldo/t.income) : 0;
+    const monthLabel = MONTH_NAMES[cursor.month].slice(0,3).toUpperCase() + ' ' + cursor.year;
+
+    const gaugeMax = Math.max(t.income, t.total, 1);
+    const fillPct = Math.min(100, (t.total/gaugeMax)*100);
+    const budgetPct = Math.min(100, (t.totalBudget/gaugeMax)*100);
+    const overBudget = t.total > t.totalBudget && t.totalBudget > 0;
+
+    const list = txForMonth().slice().sort((a,b)=> b.date.localeCompare(a.date));
+    const cardList = txForCardInvoice().slice().sort((a,b)=> b.date.localeCompare(a.date));
+    const cardTotal = cardList.reduce((s,tx)=> s + (Number(tx.value)||0), 0);
+    const incomeList = incomesForMonth().slice().sort((a,b)=> b.date.localeCompare(a.date));
+
+    root.innerHTML = `
+      <div class="lc-header">
+        <div class="lc-title-block">
+          <div class="lc-eyebrow">Controle Pessoal</div>
+          <h1>Livro-Caixa</h1>
+        </div>
+        <div class="lc-month-nav">
+          <button id="lc-prev" aria-label="Mês anterior">‹</button>
+          <span class="lc-month-label">${monthLabel}</span>
+          <button id="lc-next" aria-label="Próximo mês">›</button>
+        </div>
+      </div>
+
+      <div class="lc-toolbar">
+        <button id="lc-export-backup" class="lc-tool-btn">⬇ Baixar backup</button>
+        <label class="lc-tool-btn" for="lc-import-file">⬆ Importar backup</label>
+        <input type="file" id="lc-import-file" accept="application/json" style="display:none;">
+        <button id="lc-export-csv" class="lc-tool-btn">⤓ Exportar CSV (Excel)</button>
+      </div>
+
+      <div class="lc-cards">
+        <div class="lc-card income">
+          <div class="lc-card-label">Receita</div>
+          <div class="lc-card-value">${fmtMoney(t.income)}</div>
+        </div>
+        <div class="lc-card expense">
+          <div class="lc-card-label">Gasto total</div>
+          <div class="lc-card-value">${fmtMoney(t.total)}</div>
+        </div>
+        <div class="lc-card balance">
+          <div class="lc-card-label">Saldo</div>
+          <div class="lc-card-value ${saldo<0?'neg':''}">${fmtMoney(saldo)}</div>
+        </div>
+        <div class="lc-card rate">
+          <div class="lc-card-label">Taxa de poupança</div>
+          <div class="lc-card-value ${poupanca<0?'neg':''}">${(poupanca*100).toFixed(1)}%</div>
+        </div>
+      </div>
+
+      <div class="lc-gauge-panel">
+        <div class="lc-panel-title">Saldo do mês — gasto em relação à receita</div>
+        <div class="lc-gauge-track">
+          <div class="lc-gauge-fill ${overBudget?'over':''}" style="width:${fillPct}%;"></div>
+          ${t.totalBudget>0 ? `<div class="lc-gauge-marker" style="left:${budgetPct}%;" data-label="orçado ${fmtMoneyShort(t.totalBudget)}"></div>` : ''}
+        </div>
+        <div class="lc-gauge-legend">
+          <span>R$ 0</span>
+          <span>Receita: ${fmtMoney(t.income)}</span>
+        </div>
+      </div>
+
+      <div class="lc-columns">
+        <div>
+          <div class="lc-panel" style="margin-bottom:18px;">
+            <h2>Receita do mês</h2>
+            <form class="lc-form" id="lc-income-form">
+              <div class="lc-field"><label>Data</label>
+                <input type="date" name="date" required value="${new Date(cursor.year, cursor.month, Math.min(today.getDate(),28)).toISOString().slice(0,10)}">
+              </div>
+              <div class="lc-field"><label>Valor (R$)</label>
+                <input type="number" name="value" step="0.01" min="0.01" required placeholder="0,00">
+              </div>
+              <div class="lc-field full"><label>Descrição</label>
+                <input type="text" name="description" placeholder="Ex: salário, freela, reembolso...">
+              </div>
+              <button type="submit" class="lc-submit">Adicionar receita</button>
+            </form>
+
+            <div class="lc-tx-list" style="margin-top:12px;">
+              ${incomeList.length === 0 ? `<div class="lc-empty">Nenhuma receita lançada em ${monthLabel} ainda.</div>` : incomeList.map(renderIncomeRow).join('')}
+            </div>
+            ${incomeList.length > 0 ? `<div class="lc-income-total">Total do mês: <b>${fmtMoney(t.income)}</b></div>` : ''}
+          </div>
+
+          <div class="lc-panel">
+            <h2>Novo lançamento</h2>
+            <form class="lc-form" id="lc-form">
+              <div class="lc-field"><label id="lc-date-label">Data</label>
+                <input type="date" name="date" required value="${new Date(cursor.year, cursor.month, Math.min(today.getDate(),28)).toISOString().slice(0,10)}">
+              </div>
+              <div class="lc-field"><label id="lc-value-label">Valor (R$)</label>
+                <input type="number" name="value" id="lc-value-input" step="0.01" min="0.01" required placeholder="0,00">
+              </div>
+              <div class="lc-field full"><label>Categoria</label>
+                <select name="category" required>
+                  ${CATEGORIES.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('')}
+                </select>
+              </div>
+              <div class="lc-field full"><label>Descrição</label>
+                <input type="text" name="description" placeholder="Ex: mercado, farmácia, streaming...">
+              </div>
+              <div class="lc-field"><label>Forma de pagamento</label>
+                <select name="payment">${PAYMENTS.map(p=>`<option value="${p}">${p}</option>`).join('')}</select>
+              </div>
+              <div class="lc-field"><label>Tipo</label>
+                <select name="type" id="lc-type-select">${TYPES.map(ty=>`<option value="${ty}">${ty}</option>`).join('')}</select>
+              </div>
+              <div class="lc-field full">
+                <label class="lc-checkbox-row">
+                  <input type="checkbox" name="installment_toggle" id="lc-installment-toggle">
+                  Compra parcelada?
+                </label>
+              </div>
+              <div class="lc-field full" id="lc-installment-fields">
+                <label>Número de parcelas</label>
+                <input type="number" name="installments" id="lc-installments-input" min="2" step="1" value="2">
+                <div class="lc-installment-preview" id="lc-installment-preview"></div>
+              </div>
+              <button type="submit" class="lc-submit">Lançar gasto</button>
+            </form>
+          </div>
+
+          <div class="lc-panel" style="margin-top:18px;">
+            <div class="lc-tabs">
+              <button type="button" class="lc-tab-btn ${activeTab==='lancamentos'?'active':''}" data-tab="lancamentos">Lançamentos</button>
+              <button type="button" class="lc-tab-btn ${activeTab==='cartao'?'active':''}" data-tab="cartao">Cartão de Crédito</button>
+            </div>
+
+            ${activeTab === 'lancamentos' ? `
+              <div class="lc-tx-list">
+                ${list.length === 0 ? `<div class="lc-empty">Nenhum lançamento em ${monthLabel} ainda.</div>` : list.map(renderTxRow).join('')}
+              </div>
+            ` : `
+              <div class="lc-card-settings">
+                <label for="lc-closing-day">Dia de fechamento da fatura (opcional)</label>
+                <input type="number" id="lc-closing-day" min="1" max="28" placeholder="ex: 25" value="${settings.cardClosingDay || ''}">
+                <span class="lc-card-settings-note">Compras feitas depois desse dia caem na fatura do mês seguinte. Deixe em branco pra agrupar pelo mês do calendário.</span>
+              </div>
+              <div class="lc-card-total">Fatura de ${monthLabel}: <b>${fmtMoney(cardTotal)}</b></div>
+              <div class="lc-tx-list">
+                ${cardList.length === 0 ? `<div class="lc-empty">Nenhuma compra no cartão nesta fatura.</div>` : cardList.map(renderTxRow).join('')}
+              </div>
+            `}
+          </div>
+        </div>
+
+        <div>
+          <div class="lc-panel" style="margin-bottom:18px;">
+            <h2>Orçamento por categoria</h2>
+            ${CATEGORIES.map(cat=>{
+              const gasto = t.byCat[cat] || 0;
+              const budget = Number(settings.budgets[cat]) || 0;
+              const pct = budget > 0 ? Math.min(100,(gasto/budget)*100) : (gasto>0 ? 100 : 0);
+              const cls = budget === 0 ? '' : (gasto > budget ? 'over' : (gasto/budget > 0.85 ? 'warn' : ''));
+              return `
+                <div class="lc-budget-row">
+                  <div class="lc-budget-head">
+                    <span class="lc-budget-name">${escapeHtml(cat)}</span>
+                    <span class="lc-budget-numbers">
+                      ${fmtMoneyShort(gasto)} / R$ <input class="lc-budget-input" data-cat="${escapeHtml(cat)}" type="number" min="0" step="10" value="${budget||''}" placeholder="0">
+                    </span>
+                  </div>
+                  <div class="lc-budget-bar"><div class="lc-budget-bar-fill ${cls}" style="width:${pct}%;"></div></div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="lc-panel">
+            <h2>Composição do gasto</h2>
+            ${t.total === 0 ? `<div class="lc-empty">Sem gastos lançados neste mês ainda.</div>` : `
+              <div class="lc-comp-bar">
+                ${CATEGORIES.filter(c=>t.byCat[c]>0).map(c=>`<div class="lc-comp-seg" style="width:${(t.byCat[c]/t.total*100)}%; background:${CAT_COLORS[c]};" title="${escapeHtml(c)}"></div>`).join('')}
+              </div>
+              <div class="lc-comp-legend">
+                ${CATEGORIES.filter(c=>t.byCat[c]>0).sort((a,b)=>t.byCat[b]-t.byCat[a]).map(c=>`
+                  <div class="lc-comp-item">
+                    <span class="lc-comp-swatch" style="background:${CAT_COLORS[c]};"></span>
+                    ${escapeHtml(c)} <b>${fmtMoneyShort(t.byCat[c])}</b>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        </div>
+      </div>
+
+      <div class="lc-footnote">Os dados ficam salvos neste navegador, neste computador. Abra sempre este mesmo arquivo, pelo mesmo navegador, e faça backup de vez em quando.</div>
+    `;
+
+    document.getElementById('lc-export-backup').onclick = exportBackup;
+    document.getElementById('lc-export-csv').onclick = exportCSV;
+    document.getElementById('lc-import-file').addEventListener('change', e=>{
+      if(e.target.files && e.target.files[0]) importBackup(e.target.files[0]);
+      e.target.value = '';
+    });
+    document.getElementById('lc-prev').onclick = ()=>changeMonth(-1);
+    document.getElementById('lc-next').onclick = ()=>changeMonth(1);
+    document.getElementById('lc-form').addEventListener('submit', handleAddSubmit);
+    document.getElementById('lc-income-form').addEventListener('submit', handleAddIncome);
+
+    const instToggle = document.getElementById('lc-installment-toggle');
+    const instFields = document.getElementById('lc-installment-fields');
+    const valueLabel = document.getElementById('lc-value-label');
+    const dateLabel = document.getElementById('lc-date-label');
+    const valueInput = document.getElementById('lc-value-input');
+    const instInput = document.getElementById('lc-installments-input');
+    const instPreview = document.getElementById('lc-installment-preview');
+    const typeSelect = document.getElementById('lc-type-select');
+
+    function updateInstallmentPreview(){
+      const total = parseFloat(valueInput.value) || 0;
+      const n = Math.max(2, parseInt(instInput.value, 10) || 2);
+      instPreview.textContent = total > 0
+        ? `${n}x de ${fmtMoney(total/n)} · última parcela ajustada pra fechar o total certinho`
+        : `Informe o valor total da compra acima`;
+    }
+    instToggle.addEventListener('change', ()=>{
+      const on = instToggle.checked;
+      instFields.style.display = on ? 'block' : 'none';
+      valueLabel.textContent = on ? 'Valor total da compra (R$)' : 'Valor (R$)';
+      dateLabel.textContent = on ? 'Data da 1ª parcela' : 'Data';
+      if(on){ typeSelect.value = 'Fixo'; updateInstallmentPreview(); }
+    });
+    valueInput.addEventListener('input', ()=>{ if(instToggle.checked) updateInstallmentPreview(); });
+    instInput.addEventListener('input', updateInstallmentPreview);
+    root.querySelectorAll('.lc-tx-del').forEach(btn=>{
+      if(btn.dataset.kind === 'income'){
+        btn.addEventListener('click', ()=>handleDeleteIncome(btn.dataset.id));
+      }else{
+        btn.addEventListener('click', ()=>handleDelete(btn.dataset.id));
+      }
+    });
+    root.querySelectorAll('.lc-tab-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{ activeTab = btn.dataset.tab; render(); });
+    });
+    const closingInput = document.getElementById('lc-closing-day');
+    if(closingInput){
+      closingInput.addEventListener('change', async e=>{
+        settings.cardClosingDay = e.target.value ? parseInt(e.target.value, 10) : 0;
+        await saveSettings();
+        render();
+      });
+    }
+    root.querySelectorAll('.lc-budget-input').forEach(inp=>{
+      inp.addEventListener('change', e=>handleBudgetChange(e.target.dataset.cat, e.target.value));
+    });
+  }
+
+  async function init(){
+    await loadData();
+    loadingEl.style.display = 'none';
+    root.style.display = 'block';
+    render();
+  }
+
+  init();
+})();
+</script>
+</body></html>
